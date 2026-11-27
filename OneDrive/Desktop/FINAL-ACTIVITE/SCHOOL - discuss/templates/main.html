@@ -1,0 +1,100 @@
+{% extends 'base.html'%}
+{% block menu%}
+	<a href="/register" class="w3-btn">REGISTER</a>
+{% endblock %}
+{% block content %}
+	<div class="w3-padding">
+		<button class="w3-button w3-blue" onclick="modalcontrol('studentmodal','block');">+ADD</button>
+	</div>
+	<table class="w3-table-all w3-card-4 w3-animate-top">
+		<tr>
+			<th>ID</th>
+			<th>IDNO</th>
+			<th>LASTNAME</th>
+			<th>FIRSTNAME</th>
+			<th>COURSE</th>
+			<th>LEVEL</th>
+			<th>CONTROL</th>
+		</tr>
+		{% for student in students %}
+		<tr>
+			<td>{{ student['id']}}</td>
+			<td>{{ student['idno'] }}</td>
+			<td>{{ student['lastname'].upper() }}</td>
+			<td>{{ student['firstname'].upper() }}</td>
+			<td>{{ student['course'].upper() }}</td>
+			<td>{{ student['level'] }}</td>
+			<td>
+				<button>&times;</button>
+				<button onclick="viewstudent('{{ student['idno']}}','{{ student['lastname'].upper() }}','{{ student['firstname'].upper() }}','{{ student['course'] }}','{{ student['level'] }}','{{ student['image']}}')">&#9998;</button>			
+			</td>
+		</tr>
+		{% endfor%}
+	</table>
+	<div id="studentmodal" class="w3-modal">
+		<div class="w3-modal-content w3-animate-top" style="width:50%;margin:auto">
+			<div class="w3-container w3-teal">
+				<h4>STUDENT</h4>
+				<span class="w3-display-topright w3-button" onclick="modalcontrol('studentmodal','none')">&times;</span>
+			</div>
+			<div class="w3-container">
+				
+					<p class="w3-center"> 
+						<img id="image" src="{{url_for('static',filename='img/11111.png')}}">
+					</p>
+					<p>
+						<label><b>IDNO</b></label>
+						<input type="number" id="idno" name="idno" class="w3-input w3-border"/>
+					</p>
+					<p>
+						<label><b>LASTNAME</b></label>
+						<input type="text" id="lastname" name="lastname" class="w3-input w3-border"/>
+					</p>
+					<p>
+						<label><b>FIRSTNAME</b></label>
+						<input type="text" id="firstname" name="firstname" class="w3-input w3-border"/>
+					</p>
+					<p>
+						<label><b>COURSE</b></label>
+						<select id="course" name="course" class="w3-select w3-border">
+							<option value="bsit">INFORMATION TECH.</option>
+							<option value="bscs">COMPUTER SCIENCE</option>
+							<option value="dait">DIPLOMA IN APPLIED IT</option>							
+						</select>
+						
+					</p>
+					<p>
+						<label><b>LEVEL</b></label>
+						<select id="level" name="level" class="w3-select w3-border">
+							<option value="1">FIRST YEAR</option>
+							<option value="2">SECOND YEAR</option>
+							<option value="3">THIRD YEAR</option>
+							<option value="4">FOURTH YEAR</option>
+						</select>
+					</p>
+					<p class="w3-right">
+						<input type="submit" value="SAVE" class="w3-button w3-blue"/>
+					</p>
+				
+			</div>
+		</div>
+	</div>
+	<script>
+		function modalcontrol(modal,control){
+			document.getElementById(modal).style.display=control;
+
+		}
+		function viewstudent(idno,lastname,firstname,course,level,image){
+			modalcontrol('studentmodal','block');
+			document.getElementById('idno').value=idno;
+			document.getElementById('lastname').value=lastname;
+			document.getElementById('firstname').value=firstname;
+			document.getElementById('course').value=course;
+			document.getElementById('level').value=level;
+			document.getElementById('image').src = image;
+			
+		}
+	</script>
+	
+	
+{% endblock %}

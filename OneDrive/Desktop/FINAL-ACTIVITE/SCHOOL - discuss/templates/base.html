@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="ie-edge">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<link rel="stylesheet" href="{{ url_for('static',filename='css/w3.css') }}"/>
+		<title>SCHOOL v1.0</title>
+	</head>
+	<body>
+		<div class="w3-bar w3-indigo w3-container w3-padding"style="position:sticky;0;z-index:1">
+			<div class="w3-bar-item">SCHOOL v1.0</div>
+			<div class="w3-bar-item w3-right">
+				{% block menu%}
+				{% endblock %}
+			</div>
+		</div>
+		<div class="w3-container w3-padding-16">
+			{% block content %}
+			{% endblock %}
+			<center>
+				<hr/>
+				&copy; Copyright, YburlasJaphetPaulT. 2026
+			</center>
+		</div>
+	</body>
+</html>

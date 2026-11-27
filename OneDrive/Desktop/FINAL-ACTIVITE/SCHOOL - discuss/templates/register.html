@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% block menu%}
+ <a href="/main" class="w3-btn">MAIN</a>
+{% endblock %}
+{% block content %}
+  <div class="w3-row">
+    <div class="w3-half w3-container w3-padding-16 w3-card-4">
+        <center>
+            <div id="camera"></div>
+        </center>
+        
+       <p>
+        <b>
+            <lable>IDNO</lable>
+            <input type="number" id="idno" name="idno" class="w3-input w3-border">
+        </b>
+       </p>
+       <p>
+        <b>
+            <lable>LASTNAME</lable>
+            <input type="text" id="lastname" name="lastname" class="w3-input w3-border">
+        </b>
+       </p>
+       <p>
+        <b>
+            <lable>FIRSTNAME</lable>
+            <input type="text" name="firstname" id="firstname" class="w3-input w3-border">
+        </b>
+       </p>
+       <p>
+        <b>
+            <lable>COURSE</lable>
+            <select name="course" id="course"
+            class="w3-select w3-border">
+                <option value="bsit">INFORMATION TECH.</option>
+                <option value="bscs">COMPUTER SCIENCE</option>
+                <option value="dait">APPLIED IT</option>
+            </select>
+        </b>
+       </p>
+       <p>
+        <b>
+            <lable>LEVEL</lable>
+            <select id="level" name="level" class="w3-select w3-border">
+                <option value="1">FIRST YEAR</option>
+                <option value="2">SECOND YEAR</option>
+                <option value="3">THIRD YEAR</option>
+                <option value="4">FOURTH YEAR</option>
+            </select>
+        </b>
+       </p>
+       <p class="w3-center">
+        <button class="w3-button w3-blue" onclick="take_picture()">SNAP</button>
+       </p>
+    </div>
+    <div class="w3-half w3-container w3-padding-8">
+        <center>
+            <div id="picture"></div>
+        </center>
+        <table class="w3-table-all ">
+            <tr>
+                <b><td>IDNO</td></b>
+                <td><div id="myidno"></div></td>
+            </tr>
+            <tr>
+                <b><td>FIRSTNAME</td></b>
+                <td><div id="myfirstname"></div></td>
+            </tr>
+            <tr>
+                <b></b><td>LASTNAME</td></b>
+                <td><div id="mylastname"></div></td>
+            </tr>
+            <tr>
+                <b><td>COURSE</td></b>
+                <td><div id="mycourse"></div></td>
+            </tr>
+            <tr>
+                <b><td>LEVEL</td></b>
+                <td><div id="mylevel"></div></td>
+            </tr>
+        </table>
+        <center>
+            <div id="qrcode"></div>
+        </center>
+        <p class="w3-center"><button class="w3-button w3-green" onclick="save_info()">SAVE</button>    </p>
+    </div>
+  </div>
+  <script src="{{url_for('static', filename='js/webcam.min.js')}}"></script>
+  <script src="{{url_for('static', filename='js/qrcode.js')}}"></script>
+  <script>
+    Webcam.set({
+        width: 320,
+        height: 240,
+        dest_width: 320,
+        dest_height: 240,
+        image_type: 'jpeg',
+        image_quality: 90,
+        fps: 30
+    });
+    Webcam.attach('#camera');
+    function hasAllFields() {
+        var idno = document.getElementById('idno').value.trim();
+        var lastname = document.getElementById('lastname').value.trim();
+        var firstname = document.getElementById('firstname').value.trim();
+        var course = document.getElementById('course').value.trim();
+        var level = document.getElementById('level').value.trim();
+
+        if (!idno || !lastname || !firstname || !course || !level) {
+            alert("Please fill out IDNO, LASTNAME, FIRSTNAME, COURSE, and LEVEL.");
+            return false;
+        }
+        return true;
+    }
+
+    function take_picture() {
+        if (!hasAllFields()) {
+            return;
+        }
+        Webcam.snap(function(data_uri) {
+            // var idno = document.getElementById('idno').value;
+            // var data = idno+","+document.getElementById('lastname').value+","+
+            var idno = document.getElementById('idno').value;
+            var lastname = document.getElementById('lastname').value;
+            var firstname = document.getElementById('firstname').value;
+            var course = document.getElementById('course').value;
+            var level = document.getElementById('level').value;
+            document.getElementById('firstname').value;
+            document.getElementById('picture').innerHTML = "<img id='imgprev' src='" + data_uri + "'>";
+            document.getElementById('myidno').innerHTML = document.getElementById('idno').value;
+            document.getElementById('mylastname').innerHTML = document.getElementById('lastname').value;
+            document.getElementById('myfirstname').innerHTML = document.getElementById('firstname').value;
+            document.getElementById('mycourse').innerHTML = document.getElementById('course').value;
+            document.getElementById('mylevel').innerHTML = document.getElementById('level').value;
+
+           var qrData =
+                "IDNO: " + idno + "\n" +
+                "LASTNAME: " + lastname + "\n" +
+                "FIRSTNAME: " + firstname + "\n" +
+                "COURSE: " + course + "\n" +
+                "LEVEL: " + level;
+
+            document.getElementById('qrcode').innerHTML = "";
+            new QRCode(document.getElementById('qrcode'), qrData);
+        });
+    }
+    function save_info(){
+        var image = document.getElementById('imgprev').src;
+        var idno = document.getElementById('idno').value;
+        var lastname = document.getElementById('lastname').value;
+        var firstname = document.getElementById('firstname').value;
+        var course = document.getElementById('course').value;
+        var level = document.getElementById('level').value;
+
+        Webcam.upload(image,"/save?idno=" + idno +"&lastname="+ lastname +"&firstname="+ firstname +"&course="+ course +"&level="+ level +"",function(code,text){
+        alert("New Student Added")
+
+    });
+    }
+    
+
+   
+
+  </script>
+
+{% endblock %}
